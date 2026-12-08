@@ -19,7 +19,7 @@ export const Login = () => {
         if (isAuthenticated) {
             navigate("/dashboard");
         }
-    }, [isAuthenticated, navigate])
+    }, [isAuthenticated])
 
     return (
         <div>

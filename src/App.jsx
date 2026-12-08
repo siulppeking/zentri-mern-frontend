@@ -7,6 +7,9 @@ import { ProtectedRoute } from "./routes/ProtectedRoute"
 import { NewTask } from "./components/task/NewTask"
 import { EditTask } from "./components/task/EditTask"
 import { Dashboard } from "./pages/Dashboard"
+import { Category } from "./pages/Category"
+import { CategoryNew } from "./components/categories/CategoryNew"
+import { CategoryEdit } from "./components/categories/CategoryEdit"
 
 export const App = () => {
   return (
@@ -21,10 +24,13 @@ export const App = () => {
           <Route path="/task" element={<Task />} />
           <Route path="/task-new" element={<NewTask />} />
           <Route path="/task/:id" element={<EditTask />} />
+          <Route path="/category" element={<Category />} />
+          <Route path="/category-new" element={<CategoryNew />} />
+          <Route path="/category-edit/:id" element={<CategoryEdit />} />
         </Route>
 
         <Route path="*" element={<h1>404 Not Found</h1>} />
       </Routes>
-    </Router>
+    </Router >
   )
 }

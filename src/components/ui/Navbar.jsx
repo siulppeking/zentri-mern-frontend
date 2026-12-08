@@ -22,6 +22,7 @@ export const Navbar = () => {
                 <li><Link to="/dashboard">Dashboard</Link></li>
                 <li><Link to="/task">Tasks</Link></li>
                 <li><Link to="/task-new">New Task</Link></li>
+                <li><Link to="/category">Categories</Link></li>
             </ul>
 
             <div className="navbar-user">
