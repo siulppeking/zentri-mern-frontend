@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import { createCategoryService, deleteCategoryService, findAllCategoriesService, findCategoryByIdService, updateCategoryService } from "../services/category.service";
 
 const CategoryContext = createContext();
@@ -6,6 +6,7 @@ const CategoryContext = createContext();
 export const CategoryProvider = ({ children }) => {
 
     const [categories, setCategories] = useState([]);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
     const findAllCategories = async () => {
@@ -28,15 +29,17 @@ export const CategoryProvider = ({ children }) => {
         }
     };
 
-    const findCategoryById = (id) => {
+    const findCategoryById = useCallback(async (id) => {
+        setLoading(true);
         try {
-            const data = findCategoryByIdService(id);
-            return data;
+            return await findCategoryByIdService(id);
         } catch (error) {
             console.error("Error finding category by ID:", error);
             throw error;
+        } finally {
+            setLoading(false);
         }
-    };
+    }, []);
 
 
     const updateCategory = async (id, data) => {
@@ -64,6 +67,7 @@ export const CategoryProvider = ({ children }) => {
     return (
         <CategoryContext.Provider value={{
             categories,
+            loading,
             error,
 
             findAllCategories,

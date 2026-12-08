@@ -9,9 +9,9 @@ export const CategoryEdit = () => {
 
     const { id } = useParams();
 
-    const { findCategoryById, updateCategory, error } = useCategory();
+    const { findCategoryById, updateCategory, loading, error } = useCategory();
 
-    const { register, handleSubmit, setValue, reset, formState: { errors } } = useForm();
+    const { register, handleSubmit, setValue, formState: { errors } } = useForm();
 
     const onSubmit = async (data) => {
         const result = await updateCategory(id, data);
@@ -29,7 +29,11 @@ export const CategoryEdit = () => {
             }
         };
         fetchCategory();
-    }, [id, findCategoryById, reset]);
+    }, [id, findCategoryById, setValue]);
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
 
     return (
         <div>
