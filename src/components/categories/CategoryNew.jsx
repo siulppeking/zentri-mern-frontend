@@ -50,7 +50,7 @@ export const CategoryNew = () => {
                         errors.description && <span style={{ color: "red" }}>{errors.description.message}</span>
                     }
                 </div>
-                <button type="submit">Update Category</button>
+                <button type="submit">Create Category</button>
                 <button type="button" onClick={() => navigate("/category")}>Cancel</button>
             </form>
         </div>
